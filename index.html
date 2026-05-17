@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balade Moto EHTL – 11 juin 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1B3D7A;
+      --navy-dark: #112855;
+      --navy-light: #2a5299;
+      --gold: #E8A020;
+      --gold-light: #f5c460;
+      --white: #ffffff;
+      --off-white: #F7F5F0;
+      --text: #1a1a1a;
+      --text-muted: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--navy-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4rem 6vw;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 80% 50%, rgba(232,160,32,0.08) 0%, transparent 70%),
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.018) 40px,
+          rgba(255,255,255,0.018) 41px
+        );
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.88;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s forwards;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 2.5rem;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s forwards;
+    }
+
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-road {
+      position: absolute;
+      right: -2vw;
+      bottom: 0;
+      top: 0;
+      width: 48%;
+      background: linear-gradient(to right, var(--navy-dark) 0%, transparent 18%),
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23112855'/%3E%3Cstop offset='0.4' stop-color='%231B3D7A'/%3E%3Cstop offset='1' stop-color='%230a1e3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3C/svg%3E");
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22vw;
+      color: rgba(255,255,255,0.04);
+      letter-spacing: -0.05em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .badge-year {
+      position: absolute;
+      top: 3rem;
+      right: 6vw;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── INFOS ── */
+    .section {
+      padding: 6rem 6vw;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--navy-dark);
+      line-height: 1;
+      margin-bottom: 3rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid rgba(27,61,122,0.12);
+      border-radius: 4px;
+      padding: 2rem 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--navy);
+    }
+
+    .info-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-card-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .info-card-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      font-weight: 300;
+    }
+
+    /* ── TIMELINE PROGRAMME ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 680px;
+      position: relative;
+      margin-top: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 90px;
+      top: 12px; bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--navy) 0%, var(--gold) 100%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 20px 1fr;
+      gap: 0 1.5rem;
+      align-items: flex-start;
+      padding-bottom: 2rem;
+    }
+
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-time {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+      text-align: right;
+      padding-top: 0.1rem;
+    }
+
+    .tl-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--navy);
+      margin-top: 0.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-dot--key {
+      width: 20px;
+      height: 20px;
+      background: var(--navy);
+      border-color: var(--navy);
+      margin-left: -2px;
+    }
+
+    .tl-dot--end {
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-color: var(--gold);
+      margin-left: -2px;
+    }
+
+    .tl-title {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--navy-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .tl-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ── SEPARATOR ── */
+    .separator {
+      height: 3px;
+      background: linear-gradient(to right, var(--navy) 0%, var(--gold) 40%, transparent 100%);
+      margin: 0 6vw;
+    }
+
+    /* ── PARCOURS ── */
+    .parcours-section {
+      background: #f0ede6;
+      padding: 6rem 6vw;
+    }
+
+    .etapes {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 760px;
+      position: relative;
+      margin-top: 3rem;
+    }
+
+    .etapes::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--navy), var(--gold));
+    }
+
+    .etape {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .etape:last-child { padding-bottom: 0; }
+
+    .etape-num {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      z-index: 1;
+      position: relative;
+    }
+
+    .etape:last-child .etape-num {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .etape-content {
+      padding-top: 0.75rem;
+    }
+
+    .etape-lieu {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .etape-route {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--navy-dark);
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin: 0.4rem 0;
+    }
+
+    .etape-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+      margin-top: 0.25rem;
+    }
+
+    .etape-km {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-top: 0.3rem;
+    }
+
+    .parcours-total {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .total-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 4px;
+      padding: 1.25rem 2rem;
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .total-card span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.25rem;
+    }
+
+    .total-card strong {
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .gps-tip {
+      margin-top: 2rem;
+      background: rgba(27,61,122,0.07);
+      border-left: 3px solid var(--navy);
+      padding: 1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .gps-tip strong { color: var(--navy); font-weight: 500; }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      background: var(--navy-dark);
+      padding: 6rem 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      );
+    }
+
+    .form-section .section-label { color: var(--gold); }
+
+    .form-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-section p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 3rem;
+      max-width: 500px;
+    }
+
+    .form-wrapper {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 700px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.35);
+      position: relative;
+    }
+
+    .form-wrapper::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(to right, var(--navy), var(--gold));
+    }
+
+    /* Formulaire natif */
+    form {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .field-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      border: 1px solid rgba(27,61,122,0.2);
+      border-radius: 2px;
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a1e3d;
+      padding: 2.5rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .field-group { grid-template-columns: 1fr; }
+      .hero-road { display: none; }
+      form { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-road">🏍</div>
+  <span class="badge-year">EHTL — Luxembourg</span>
+  <p class="hero-eyebrow">Équipe EHTL · Balade annuelle</p>
+  <h1>Balade<span>Moto</span>2026</h1>
+  <p class="hero-sub">Une journée sur les routes du Luxembourg pour l'équipe de l'EHTL. Inscris-toi et rejoins l'aventure.</p>
+  <a href="#inscription" class="hero-cta">Je m'inscris</a>
+</section>
+
+<!-- INFOS -->
+<section class="section">
+  <p class="section-label">Infos pratiques</p>
+  <h2>Au programme</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">📅</div>
+      <div class="info-card-label">Date</div>
+      <div class="info-card-value">11 juin</div>
+      <div class="info-card-note">Samedi 11 juin 2026</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📍</div>
+      <div class="info-card-label">Point de départ</div>
+      <div class="info-card-value">10h00</div>
+      <div class="info-card-note">Parking EHTL Diekirch</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽️</div>
+      <div class="info-card-label">Repas convivial</div>
+      <div class="info-card-value">12h30</div>
+      <div class="info-card-note">Abbaye d'Orval – Belgique</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🔄</div>
+      <div class="info-card-label">Retour / Départ libre</div>
+      <div class="info-card-value">~15h30</div>
+      <div class="info-card-note">Retour Diekirch ou itinéraire libre</div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- PROGRAMME -->
+<section class="section">
+  <p class="section-label">Déroulement de la journée</p>
+  <h2>Le programme</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-time">09h45</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-title">Rassemblement</div>
+        <div class="tl-desc">Parking EHTL Diekirch. Vérification des équipements, café de départ, présentation du parcours.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">10h00</div>
+      <div class="tl-dot tl-dot--key"></div>
+      <div class="tl-body">
+        <div class="tl-title">Départ 🏍️</div>
+        <div class="tl-desc">Départ depuis le parking de l'EHTL Diekirch. Cap sur Vianden par la N10 en longeant l'Our.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">~10h30</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-title">Pause à Vianden</div>
+        <div class="tl-desc">Arrêt photo au château. Vue sur la vallée de l'Our. Courte pause avant de reprendre la route vers les crêtes.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">~12h30</div>
+      <div class="tl-dot tl-dot--key"></div>
+      <div class="tl-body">
+        <div class="tl-title">Repas convivial à Orval 🍺</div>
+        <div class="tl-desc">Arrivée à l'Abbaye d'Orval. Repas convivial en groupe — le moment fort de la journée. Bière Trappiste et bonne humeur au programme.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">~14h00</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <div class="tl-title">Visite éventuelle de l'abbaye</div>
+        <div class="tl-desc">Visite optionnelle du site (entrée ~8€) : ruines médiévales, musée, jardins. Ouvert tous les jours de 9h30 à 18h00.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-time">~15h30</div>
+      <div class="tl-dot tl-dot--end"></div>
+      <div class="tl-body">
+        <div class="tl-title">Retour ou départ libre 🔄</div>
+        <div class="tl-desc">Retour groupé vers Diekirch ou départ en itinéraire libre selon les envies. La journée officielle se termine ici.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- PARCOURS -->
+<section class="parcours-section">
+  <p class="section-label">Itinéraire détaillé</p>
+  <h2>Le parcours</h2>
+
+  <div class="etapes">
+    <div class="etape">
+      <div class="etape-num">1</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Diekirch — Départ</div>
+        <div class="etape-route">N10 nord · longe l'Our</div>
+        <div class="etape-desc">Point de rassemblement. Prendre impérativement la N10 direction nord en longeant la rivière Our — la route la plus directe et la plus belle. Ne pas prendre d'autre chemin.</div>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="etape-num">2</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Vianden — Pause photo</div>
+        <div class="etape-route">20 km depuis Diekirch</div>
+        <div class="etape-desc">Arrêt au château de Vianden. Vue imprenable sur la vallée. Depuis Vianden, monter vers Hosingen par la CR324.</div>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="etape-num">3</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Hosingen</div>
+        <div class="etape-route">CR324 depuis Vianden</div>
+        <div class="etape-desc">Routes de crête, paysages ouverts. Quasiment pas de trafic. Prendre la N7 direction Weiswampach.</div>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="etape-num">4</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Weiswampach</div>
+        <div class="etape-route">N7 · 30 km depuis Vianden</div>
+        <div class="etape-desc">Dernière étape luxembourgeoise. Passage de la frontière belge vers Gouvy via la N879.</div>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="etape-num">5</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Gouvy — Frontière belge</div>
+        <div class="etape-route">N879 · 40 km depuis Weiswampach</div>
+        <div class="etape-desc">Entrée en Belgique. Éviter Bastogne — contourner par Remoifosse ou Morhet direction Libramont, puis Neufchâteau.</div>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="etape-num">6</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Neufchâteau</div>
+        <div class="etape-route">via Libramont</div>
+        <div class="etape-desc">Pause déjeuner possible. Depuis Neufchâteau, prendre la N85 direction Florenville, puis bifurquer vers Villers-devant-Orval.</div>
+      </div>
+    </div>
+    <div class="etape">
+      <div class="etape-num">★</div>
+      <div class="etape-content">
+        <div class="etape-lieu">Abbaye d'Orval — Arrivée</div>
+        <div class="etape-route">N85 → Florenville · 20 km</div>
+        <div class="etape-desc">L'abbaye est fléchée à l'entrée de Villers-devant-Orval. Visite possible (entrée ~8€). Bière Trappiste Orval méritée au shop de l'abbaye !</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parcours-total">
+    <div class="total-card"><span>Distance totale</span><strong>~110 km</strong></div>
+    <div class="total-card"><span>Temps de route</span><strong>~2h00</strong></div>
+    <div class="total-card"><span>Étapes</span><strong>7 points</strong></div>
+  </div>
+
+  <div class="gps-tip">
+    <strong>Conseil GPS :</strong> Si tu utilises Scenic ou Google Maps, active <em>«&nbsp;éviter autoroutes&nbsp;»</em> et <em>«&nbsp;privilégier routes pittoresques&nbsp;»</em> — le GPS aura tendance à te ramener sur la N4 belge sinon.
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- FORMULAIRE -->
+<section class="form-section" id="inscription">
+  <p class="section-label">Inscription</p>
+  <h2>Je participe</h2>
+  <p>Remplis le formulaire ci-dessous pour t'inscrire à la balade. Tu recevras les détails définitifs par email.</p>
+
+  <div class="form-wrapper">
+    <iframe
+      src="https://docs.google.com/forms/d/e/1FAIpQLSdNHfBknM5WOkhuWxtnc_f7UB5CoU96Wq-rB-tXQGfrM1XsBg/viewform?embedded=true"
+      width="100%"
+      height="820"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      style="display:block; border:none;">
+      Chargement du formulaire…
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">EHTL <span>·</span> Balade Moto 2026</div>
+  <p>École Hôtelière et Touristique du Luxembourg</p>
+</footer>
+
+
+
+</body>
+</html>
